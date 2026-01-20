@@ -1,0 +1,6 @@
+CREATE TABLE mensagens (
+    id int AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    email VARCHAR(50),
+    comentario VARCHAR(100)
+);
