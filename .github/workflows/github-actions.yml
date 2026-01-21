@@ -17,12 +17,12 @@ jobs:
 
       - name: Build and Push Backend Docker Image
         run: |
-          docker build -t mdoc99/projeto-kubernetes-backend:1.0 ../backend/.
+          docker build -t mdoc99/projeto-kubernetes-backend:1.0 ./backend/.
           docker push ${{ secrets.DOCKER_HUB_USERNAME }}/projeto-kubernetes-backend:1.0
 
       - name: Build and Push Database Docker Image
         run: |
-          docker build -t mdoc99/projeto-kubernetes-database:1.0 ../database/.
+          docker build -t mdoc99/projeto-kubernetes-database:1.0 ./database/.
           docker push ${{ secrets.DOCKER_HUB_USERNAME }}/projeto-kubernetes-database:1.0
 
       - name: Deploy to Kubernetes
