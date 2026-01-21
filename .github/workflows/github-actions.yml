@@ -25,6 +25,11 @@ jobs:
           docker build -t mdoc99/projeto-kubernetes-database:1.0 ./database/.
           docker push ${{ secrets.DOCKER_HUB_USERNAME }}/projeto-kubernetes-database:1.0
 
+      - name: Create a Cluster
+        uses: manusa/actions-setup-kind@v2.1.0
+        with:
+          kind-version: v0.11.0
+
       - name: Deploy to Kubernetes
         run: |
           chmod +x deploy.sh
